@@ -9,10 +9,11 @@ import { useGLTF, useAnimations } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three' 
 
+const boosterPackUrl = `${process.env.PUBLIC_URL}/BoosterPack.glb`
+
 export function Model({cover, isOpen, ...props}) {
   const group = React.useRef()
-  const { nodes, materials, animations } = useGLTF(`${process.env.PUBLIC_URL}/BoosterPack.glb`);
-  useGLTF.preload(`${process.env.PUBLIC_URL}/BoosterPack.glb`);
+  const { nodes, materials, animations } = useGLTF(boosterPackUrl);
   const { actions } = useAnimations(animations, group)
   const glowMaterial = materials['Glow']
   const [currentCover, setCurrentCover] = useState(cover)
@@ -80,4 +81,4 @@ export function Model({cover, isOpen, ...props}) {
   )
 }
 
-useGLTF.preload('/BoosterPack.glb')
+useGLTF.preload(boosterPackUrl)
